@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-zinc-900 via-zinc-800 to-black">
+    
+<div class="min-h-screen flex flex-col md:flex-row text-white">
+
+    <!-- Sidebar -->
+    <div class="fixed md:static top-0 left-0 w-full md:w-64 backdrop-blur-xl bg-white/10 border-b md:border-b-0 md:border-r border-white/10 p-6 z-10">
+        <h2 class="text-2xl font-semibold tracking-wide mb-8 text-white">Todo App</h2>
+
+        <div class="flex md:flex-col gap-3">
+            <a class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-center" href="/">All Tasks</a>
+            <a class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-center" href="/completed">Completed</a>
+            <a class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-center" href="/pending">Pending</a>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="flex-1 pt-32 md:pt-10 px-4 md:px-10 mt-6">
+
+        <h1 class="text-3xl font-semibold mb-6">My Tasks</h1>
+
+        <!-- Task Input -->
+        <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-5 mb-8">
+            <form action="/create" method="post" class="flex flex-col lg:flex-row gap-4">
+
+                <input
+                    class="flex-1 px-4 py-3 bg-black/30 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    type="text"
+                    placeholder="What do you want to do?"
+                    name="title"
+                >
+
+                <div class="flex gap-4 text-sm items-center">
+                    <label class="flex items-center gap-1 opacity-80 hover:opacity-100">
+                        <input type="radio" name="priority" value="low"> Low
+                    </label>
+                    <label class="flex items-center gap-1 opacity-80 hover:opacity-100">
+                        <input type="radio" name="priority" value="medium"> Medium
+                    </label>
+                    <label class="flex items-center gap-1 opacity-80 hover:opacity-100">
+                        <input type="radio" name="priority" value="high"> High
+                    </label>
+                </div>
+
+                <input
+                    class="px-6 py-3 bg-blue-600 hover:bg-blue-500 transition rounded-lg font-medium"
+                    type="submit"
+                    value="Add Task"
+                >
+            </form>
+        </div>
+
+        <!-- Tasks -->
+        <div class="flex flex-col-reverse gap-4">
+
+            <% tasks.forEach( function(task){ %>
+            <div class="bg-white/5 border border-white/10 backdrop-blur-lg rounded-xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:bg-white/10 transition">
+
+                <span class="text-lg <%= task.completed ? 'line-through text-zinc-400' : '' %>">
+                    <%= task.title %>
+                </span>
+
+                <div class="flex items-center gap-3 flex-wrap">
+                    <% if(task.priority === 'low'){ %>
+                        <span class="px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-400">Low</span>
+                    <% } else if(task.priority === 'medium'){ %>
+                        <span class="px-3 py-1 rounded-full text-xs bg-yellow-500/20 text-yellow-400">Medium</span>
+                    <% } else if(task.priority === 'high'){ %>
+                        <span class="px-3 py-1 rounded-full text-xs bg-red-500/20 text-red-400">High</span>
+                    <% } %>
+
+                    <% if (task.completed) { %>
+                        <span class="px-3 py-1 rounded-full text-xs bg-green-600/20 text-green-400">Completed</span>
+                    <% } %>
+                </div>
+
+                <div class="flex gap-2">
+                    <a class="px-4 py-2 rounded-lg bg-green-600/20 hover:bg-green-600/30 text-green-400 text-sm transition"
+                       href="/toggle/<%= task._id %>">
+                        <%= task.completed ? 'Mark Incomplete' : 'Complete' %>
+                    </a>
+                    <a class="px-4 py-2 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-400 text-sm transition"
+                       href="/delete/<%= task._id %>">
+                        Delete
+                    </a>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
